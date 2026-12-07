@@ -17,9 +17,9 @@ class GraphBuilder:
         self.graph_builder.add_edge("chatbot", END)
 
     def setup_graph(self, usecase):
-        if usecase == "basic_chatbot":
+        if usecase.strip().casefold().replace(" ", "_") == "basic_chatbot":
             self.basic_chatbot_build_graph()
         else:
             raise ValueError(f"Unsupported use case: {usecase}")
 
-        return self.graph_builder
+        return self.graph_builder.compile()

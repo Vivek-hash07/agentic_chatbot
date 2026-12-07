@@ -5,4 +5,4 @@ class basicChatbotNode:
         self.llm = model
 
     def process(self, state: State) -> dict:
-        return {"messages": self.llm.invoke(state["message"])}
+        return {"messages": [self.llm.invoke(state["messages"])]}

@@ -1,4 +1,4 @@
-from groq import Groq
+from src.langgraph.llm.groq import Groq
 import streamlit as st
 from src.langgraph.UI.streamlit.loadUI import LoadStreamltiUI
 from src.langgraph.graph.graphBuilder import GraphBuilder

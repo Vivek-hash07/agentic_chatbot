@@ -1,6 +1,5 @@
 import streamlit as st
-from langchain_core.messages import HumanMessage, AIMessage, ToolMessage
-import json
+from langchain_core.messages import AIMessage, HumanMessage
 
 class DisplayResultSteamlit:
     def __init__(self, usecase, graph, user_message):
@@ -9,15 +8,19 @@ class DisplayResultSteamlit:
         self.user_message = user_message
 
     def display_result_on_ui(self):
-        usecase = self.usecase
-        graph = self.graph
-        user_message = self.user_message
-        if usecase == "basic_chatbot":
-            for event in graph.stream({'message': ("user", user_message)}):
-                print(event.values())
-                for value in event.values():
-                    print(value["message"])
-                    with st.chat_message("user"):
-                        st.write(user_message)
-                    with st.chat_message("assistant"):
-                        st.write(value["message"].content)
+        if self.usecase.strip().casefold().replace(" ", "_") != "basic_chatbot":
+            raise ValueError(f"Unsupported use case: {self.usecase}")
+
+        result = self.graph.invoke(
+            {"messages": [("user", self.user_message)]}
+        )
+        for message in result["messages"][-2:]:
+            if isinstance(message, HumanMessage):
+                role = "user"
+            elif isinstance(message, AIMessage):
+                role = "assistant"
+            else:
+                continue
+
+            with st.chat_message(role):
+                st.write(message.content)

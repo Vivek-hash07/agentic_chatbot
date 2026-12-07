@@ -5,7 +5,6 @@ from langchain_groq import ChatGroq
 class Groq:
     def __init__(self, user_controls):
         self.user_controls = user_controls
-        self.chat_groq = ChatGroq()
 
     def get_llm_model(self):
         try:
