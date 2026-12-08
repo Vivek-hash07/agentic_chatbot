@@ -29,10 +29,25 @@ class LoadStreamltiUI:
 
             #Usecase selection
             self.user_controls["selected_usecase"] = st.selectbox("Select Usecase", usecase_option)
-            if self.user_controls["selected_usecase"] == "Chatbot with tools":
-                os.environ["TAVILY_API_KEY"] = self.user_controls["TAVILY_API_KEY"] = st.session_state["TAVILY_API_KEY"] = st.text_input("Travily API Key", type="password")
+            if self.user_controls["selected_usecase"] in {"Chatbot with tools", "AI News Summarizer"}:
+                tavily_api_key = st.text_input("Tavily API Key", type="password")
+                os.environ["TAVILY_API_KEY"] = tavily_api_key
+                self.user_controls["TAVILY_API_KEY"] = tavily_api_key
 
-                if not self.user_controls["TAVILY_API_KEY"]:
-                    st.warning("Please enter your Travily API key to proceed. Don't have one? Get it from https://travily.com/")
+                if not tavily_api_key:
+                    st.warning("Please enter your Tavily API key to proceed.")
+
+            if self.user_controls["selected_usecase"] == "AI News Summarizer":
+                st.header("AI News Summarizer")
+                timeframe = st.selectbox(
+                    "Select Timeframe",
+                    ["Daily", "Weekly", "Monthly"],
+                    index=0,
+                )
+                self.user_controls["selected_timeframe"] = timeframe.casefold()
+                self.user_controls["fetch_news"] = st.button(
+                    "Fetch Latest AI News",
+                    use_container_width=True,
+                )
 
         return self.user_controls
